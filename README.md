@@ -33,7 +33,13 @@ A Telegram bot for browsing and managing game mods, with user accounts, compatib
    pip install pyTelegramBotAPI psycopg2-binary bcrypt
    ```
 
-3. In `ghbot.py`, set the database connection, the bot token from @BotFather and the admin chat IDs.
+3. Set environment variables:
+
+   ```bash
+   export BOT_TOKEN=...            # from @BotFather
+   export ADMIN_CHAT_IDS=123,456   # comma-separated Telegram IDs
+   export DB_NAME=... DB_USER=... DB_PASSWORD=... DB_HOST=localhost DB_PORT=5432
+   ```
 4. Run:
 
    ```bash

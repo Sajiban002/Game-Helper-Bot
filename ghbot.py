@@ -6,19 +6,19 @@ import os
 import re
 
 db_params = {
-    'dbname': 'your data',
-    'user': 'your data',
-    'password': 'your data',
-    'host': 'your data',
-    'port': 'your data'
+    'dbname': os.getenv('DB_NAME'),
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'port': os.getenv('DB_PORT', '5432')
 }
 
 conn = psycopg2.connect(**db_params)
 cursor = conn.cursor()
 
-API = 'Your Token'
-bot = telebot.TeleBot(API) 
-admin_chat_ids = #[ADMINS ID!]
+API = os.getenv('BOT_TOKEN')
+bot = telebot.TeleBot(API)
+admin_chat_ids = [int(x) for x in os.getenv('ADMIN_CHAT_IDS', '').split(',') if x.strip()]
 bad_words = ["Предупреждение! Дальше будет список слов из ненормативной лексики⏩                                                                                                                                                              ","niga", "nigga", "nigger", "n1ga", "n1gga", "n1gger", "nig@", "nigg@", "n1g@", "n1gg@", 'нига', 'нигга', "нигер", "ниггер", "dick", "pussy", "член", "пизда", "блять", "сука", "пидор", "pidor", "blyat", "suka", "лох", "loh", "чмо", "4мо", "chmo", "4mo"]
 ALLOWED_DOMAINS = ["@gmail.com", "@yandex.ru", "@mail.ru", "@inbox.ru", "@bk.ru", "@hotmail.com", "@live.com", "@xakep.ru", "@furmail.ru"]
 
